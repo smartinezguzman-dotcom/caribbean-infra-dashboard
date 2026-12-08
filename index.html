@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F7F3EC;--sea:#EFE9DD;--ink:#1C1B19;--ink2:#3A3833;--mute:#5E584E;--rule:#D9D1C1;--hair:#E6DFD1;--teal:#134E4A;--teal2:#6F9E98;--tint:#E1EAE6;--ox:#8B2E2A;
+:root{--paper:#F7F3EC;--sea:#EFE9DD;--ink:#1C1B19;--ink2:#3A3833;--mute:#5E584E;--rule:#D9D1C1;--hair:#E6DFD1;--onteal:#D9E6DF;--teal:#134E4A;--teal2:#6F9E98;--tint:#E1EAE6;--ox:#8B2E2A;
 --serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'Source Sans 3','Segoe UI','Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box}
 html{background:var(--paper);scrollbar-color:#BFB5A2 var(--paper)}
@@ -14,19 +14,23 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 a{color:var(--ox);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--ink)}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.wrap{max-width:1400px;margin:0 auto;padding:56px 48px 64px}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.015em;color:var(--ink);margin:0;max-width:none;text-wrap:balance}
+.wrap{max-width:1400px;margin:0 auto;padding:48px 48px 64px}
+/* Masthead: the one region that owns colour. Title and headline figures on deep teal. */
+.mast{background:var(--teal);color:var(--paper)}
+.mast ::selection{background:#fff;color:var(--teal)}
+.mast-in{max-width:1400px;margin:0 auto;padding:52px 48px 0}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.015em;color:var(--paper);margin:0;max-width:none;text-wrap:balance}
+.mast .sub{color:var(--onteal);font-size:14px;margin:12px 0 0;max-width:75ch}
 .sub{color:var(--mute);font-size:14px;margin:12px 0 0;max-width:75ch}
-.bar{display:block;height:4px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin:28px 0 0}.bar i,.bar b{display:none}
 
 /* KPI strip: typographic, hair rules, Amount dominant */
-.kpis{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule);margin:0 0 48px}
-.kpi{padding:20px 18px 22px;border-left:1px solid var(--rule);display:flex;flex-direction:column;justify-content:flex-end}
-.kpi .v{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
-.kpi .l{color:var(--mute);font-size:13px;line-height:1.3;margin-top:6px}
+.kpis{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.28);margin:32px 0 0}
+.kpi{padding:22px 18px 30px;border-left:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:flex-end}
+.kpi .v{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.1;color:var(--paper);font-variant-numeric:tabular-nums lining-nums}
+.kpi .l{color:var(--onteal);font-size:13px;line-height:1.3;margin-top:6px}
 .kpi:nth-child(2){order:-1;border-left:0;padding-left:0}
-.kpi:nth-child(2) .v{font-size:clamp(48px,6vw,72px);font-weight:600;color:var(--teal);letter-spacing:-.02em;line-height:1}
-.kpi:nth-child(2) .l{font-size:14px;color:var(--ink2);font-weight:600}
+.kpi:nth-child(2) .v{font-size:clamp(48px,6vw,72px);font-weight:600;color:var(--paper);letter-spacing:-.02em;line-height:1}
+.kpi:nth-child(2) .l{font-size:14px;color:var(--paper);font-weight:600}
 
 .top{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 .card{border-top:1px solid var(--ink);padding:14px 0 0;background:transparent}
@@ -135,11 +139,11 @@ table.ops td:not(:nth-child(2)):not(.num){color:var(--ink2)}
  #mbox dl{grid-template-columns:minmax(0,1fr)}#mbox dt{border-bottom:0;padding-bottom:0}
  .sline{flex-direction:column;gap:4px}.sline .sl{width:auto;padding-top:0}
 }
-</style></head><body><div class="wrap">
+</style></head><body><header class="mast"><div class="mast-in">
 <h1>Who finances Caribbean infrastructure</h1>
 <p class="sub">MDBs, DFIs, banks and ECAs, 2022-2026, USD m. Public sources as of 5 December 2026. Built by Sergio Martínez Guzmán.</p>
-<div class="bar"><i></i><b></b></div>
 <div class="kpis" id="kpis"></div>
+</div></header><div class="wrap">
 <div class="top">
 <div class="card"><div class="ct">Countries <span id="selinfo"></span></div>
 <div class="mapgrid"><div>
